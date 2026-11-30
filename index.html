@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лейла · Whieda Астана</title>
+<meta name="description" content="Лейла Серикбаева, независимый партнёр Whieda в Астане. Каталог с ценами в тенге, подбор продукта за минуту, консультация лично в WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: цветные блоки в цветах Виеды. Красный лак, кость, чёрный, золотая линия.
+   Плоские заливки без текстур, крупная антиква, сетка-бенто. Движение только там, где трогают. */
+:root{
+  color-scheme: light;
+  --red:#B81C22;
+  --red-deep:#8e1419;
+  --bone:#f4eee3;
+  --card:#fffaf1;
+  --ink:#1a1210;
+  --gold:#B1821D;
+  --gold-l:#e8cc8f;
+  --line:rgba(26,18,16,.13);
+  --dim:rgba(26,18,16,.68);
+  --glow:var(--red);
+  --text:var(--ink);
+  --display:"Montserrat", "Arial Black", system-ui, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r:28px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bone);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+svg{max-width:100%}
+h1,h2,h3{font-family:var(--display);font-weight:800;margin:0;line-height:1.02;text-wrap:balance;letter-spacing:-.035em}
+h1{font-size:clamp(40px,6.2vw,88px)}
+h2{font-size:clamp(30px,4.2vw,56px)}
+h3{font-size:20px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+p{margin:0}
+em{font-style:normal;font-weight:300;color:var(--red)}
+.on-red em,.on-ink em{color:var(--gold-l)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.sec{padding:96px 0}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:18px;display:block}
+.on-red .eyebrow,.on-ink .eyebrow{color:var(--gold-l)}
+.lead{font-size:19px;max-width:54ch;color:var(--dim)}
+.on-red .lead{color:rgba(255,250,241,.86)}
+.on-ink .lead{color:rgba(255,250,241,.72)}
+.note{font-size:12.5px;color:rgba(26,18,16,.55)}
+.on-red .note,.on-ink .note{color:rgba(255,250,241,.6)}
+.stack{display:flex;flex-direction:column;gap:20px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.tnum{font-variant-numeric:tabular-nums lining-nums}
+.on-red{background:var(--red);color:var(--card)}
+.on-ink{background:var(--ink);color:var(--card)}
+.glassy{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;font:700 15px/1 var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s,color .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-seal{background:var(--red);color:var(--card)}
+.btn-seal:hover{background:var(--red-deep)}
+.on-red .btn-seal{background:var(--card);color:var(--red)}
+.on-red .btn-seal:hover{background:#fff}
+.btn-light{background:var(--gold-l);color:var(--ink)}
+.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-line:hover{background:var(--ink);color:var(--card)}
+.on-red .btn-line,.on-ink .btn-line{border-color:rgba(255,250,241,.55);color:var(--card)}
+.on-red .btn-line:hover,.on-ink .btn-line:hover{background:var(--card);color:var(--ink)}
+.link{font-weight:700;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px;color:var(--red)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* nav */
+.nav{position:sticky;top:12px;z-index:30;margin:12px 12px 0;display:flex;justify-content:center;pointer-events:none}
+.nav-in{pointer-events:auto;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 22px;border-radius:999px;background:rgba(255,250,241,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(26,18,16,.5);max-width:100%}
+.brand{font:700 22px var(--display);text-decoration:none;margin-right:16px;white-space:nowrap}
+.brand i{font-style:italic;color:var(--red)}
+.nav-links{display:flex;gap:2px}
+.nav-links a{font-size:14px;font-weight:600;text-decoration:none;padding:9px 14px;border-radius:999px;white-space:nowrap;transition:background .2s}
+.nav-links a:hover{background:rgba(26,18,16,.07)}
+.nav-links a.on{background:var(--ink);color:var(--card)}
+.nav .btn{min-height:40px;padding:0 18px;font-size:13px}
+.burger{display:none;background:none;border:0;color:inherit;font:600 14px var(--body);padding:9px 12px;cursor:pointer}
+
+/* hero */
+.hero{margin:-58px 12px 0;border-radius:0 0 40px 40px;padding:150px 0 0;overflow:hidden;position:relative}
+.hero-in{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:end}
+.hero-copy{display:flex;flex-direction:column;gap:28px;padding-bottom:72px}
+.hero h1 em{display:block}
+.arch{position:relative;aspect-ratio:3/4;border-radius:999px 999px 0 0;background:var(--red-deep);border:1px solid rgba(236,212,155,.55);border-bottom:0;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:26px}
+.arch svg{position:absolute;inset:0;width:100%;height:100%}
+.arch span{position:relative;font-size:13px;font-weight:600;color:rgba(255,250,241,.8);text-align:center}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,250,241,.25)}
+.strip div{padding:22px 0;display:flex;flex-direction:column;gap:2px}
+.strip div+div{padding-left:24px;border-left:1px solid rgba(255,250,241,.25)}
+.strip b{font:700 30px/1.1 var(--display);color:var(--gold-l)}
+.strip span{font-size:13.5px;color:rgba(255,250,241,.82)}
+
+/* marquee */
+.ticker{overflow:hidden;padding:26px 0;border-bottom:1px solid var(--line)}
+.ticker div{display:flex;gap:36px;white-space:nowrap;width:max-content;animation:slide 80s linear infinite;font:800 30px var(--display);color:var(--ink)}
+.ticker b{font-style:normal;font-weight:400;color:var(--gold)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* bento */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:16px}
+.b{border-radius:var(--r);padding:26px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.b:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(26,18,16,.6)}
+.b-card{background:var(--card);border:1px solid var(--line)}
+.b-gold{background:var(--gold-l);color:var(--ink)}
+.b.w2{grid-column:span 2}.b.w4{grid-column:span 4;min-height:0}.b.h2{grid-row:span 2}
+.b h3{font-size:26px}
+.b .big{font:700 clamp(34px,3.6vw,54px)/1 var(--display)}
+.b .meta{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.b .pr{font:700 26px var(--display);color:var(--red)}
+.b .ico{position:absolute;right:18px;top:18px;width:74px;height:74px;stroke:var(--gold);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.b:hover .ico{transform:scale(1.15) rotate(-6deg)}
+.on-red .ico,.on-ink .ico{stroke:var(--gold-l)}
+.b .arrow{font-size:15px;font-weight:700}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(26,18,16,.6);border-color:rgba(26,18,16,.3)}
+.tile{position:relative;aspect-ratio:4/3;display:flex;align-items:flex-end;justify-content:space-between;padding:14px 16px;overflow:hidden;color:var(--card)}
+.tile svg{position:absolute;left:50%;top:46%;width:42%;transform:translate(-50%,-50%);fill:none;stroke:var(--gold-l);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover .tile svg{transform:translate(-50%,-50%) scale(1.12)}
+.tile span{position:relative;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.tile .badge{background:var(--gold-l);color:var(--ink);padding:5px 10px;border-radius:999px;letter-spacing:.04em}
+.t-day,.t-women,.t-sets{background:var(--red)}
+.t-dev,.t-detox{background:var(--ink)}
+.t-energy,.t-beauty{background:var(--red-deep)}
+.tile.big{aspect-ratio:1/1;border-radius:var(--r)}
+.card-b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-b p{font-size:14.5px;color:var(--dim);flex:1}
+.price{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.price b{font:700 25px var(--display);color:var(--red)}
+.price small{font-size:12.5px;color:var(--dim);font-weight:600}
+
+/* feature */
+.feature{border-radius:40px;margin:0 12px;padding:80px 0}
+.feature-in{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.callouts{position:relative;min-height:400px;display:flex;align-items:center;justify-content:center}
+.callouts svg{width:170px;height:auto;stroke:var(--gold-l);fill:rgba(236,212,155,.06);stroke-width:1.4}
+.co{position:absolute;font-size:13.5px;max-width:170px;line-height:1.35;color:rgba(255,250,241,.78)}
+.co b{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-l);margin-bottom:4px}
+.co::before{content:"";position:absolute;top:10px;width:34px;border-top:1px solid var(--gold)}
+.co.l{left:0;text-align:right;padding-right:44px}.co.l::before{right:0}
+.co.r{right:0;padding-left:44px}.co.r::before{left:0}
+
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.teaser{border-radius:var(--r);padding:44px;display:flex;flex-direction:column;gap:16px;min-height:360px;justify-content:flex-end;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.teaser:hover{transform:translateY(-6px)}
+.teaser .big{font:800 clamp(34px,4.4vw,64px)/1.02 var(--display)}
+.teaser .go{font-weight:700}
+.teaser .eyebrow{margin:0}
+
+/* catalog */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:28px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}
+.f{font:600 14px var(--body);padding:10px 17px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:all .2s}
+.f:hover{border-color:var(--ink)}
+.f.on{background:var(--red);color:var(--card);border-color:var(--red)}
+.field{font:500 15px var(--body);padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.empty{padding:40px;text-align:center;border:1px dashed var(--line);border-radius:20px;color:var(--dim)}
+
+/* product */
+.crumbs{font-size:14px;color:var(--dim);margin-bottom:24px}
+.crumbs a{text-decoration:none;border-bottom:1px solid var(--line)}
+.pd{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.pd h1{font-size:clamp(36px,4.8vw,66px)}
+.pd-price{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.pd-price b{font:700 clamp(36px,4.4vw,56px)/1 var(--display);color:var(--red)}
+.pill{font-size:13px;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.pill.hot{background:var(--gold-l);border-color:var(--gold-l)}
+.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checks li{padding:16px 18px;border:1px solid var(--line);border-radius:16px;font-size:15px;background:var(--card);display:flex;gap:12px;align-items:baseline}
+.checks li::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--red)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{border-top:1px solid var(--ink);padding-top:20px;counter-increment:s;display:flex;flex-direction:column;gap:8px}
+.step::before{content:"0" counter(s);font:800 38px var(--display);color:var(--red)}
+.step p{font-size:15px;color:var(--dim)}
+.block{margin-top:72px}
+.block h2{font-size:clamp(26px,3vw,40px);margin-bottom:24px}
+
+/* quiz */
+.quiz{max-width:800px;margin:0 auto}
+.qbox{padding:40px;display:flex;flex-direction:column;gap:22px;min-height:440px}
+.qbox h3{font-size:clamp(26px,3vw,36px)}
+.qbox p{color:var(--dim)}
+.prog{display:flex;gap:6px}
+.prog i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.prog i.on{background:var(--red)}
+.qn{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{text-align:left;font:600 16px/1.35 var(--body);color:var(--ink);background:var(--bone);border:1px solid var(--line);padding:18px 20px;min-height:60px;cursor:pointer;border-radius:16px;transition:all .2s}
+.opt:hover{border-color:var(--red);background:var(--red);color:var(--card);transform:translateX(4px)}
+.back{align-self:flex-start;background:none;border:0;padding:0;font:600 14px var(--body);color:var(--dim);cursor:pointer;text-decoration:underline}
+.res{display:flex;flex-direction:column;gap:12px}
+.res a{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;text-decoration:none;background:var(--bone);transition:border-color .2s}
+.res a:hover{border-color:var(--red)}
+.res b{font:700 23px var(--display)}
+.res small{grid-column:1;font-size:14px;color:var(--dim)}
+.res .p{grid-row:2/4;grid-column:2;align-self:center;font:700 22px var(--display);white-space:nowrap;color:var(--red)}
+.sum{display:flex;justify-content:space-between;align-items:baseline;padding:16px 20px;border-radius:16px;background:var(--ink);color:var(--card)}
+.sum b{font:700 28px var(--display);color:var(--gold-l)}
+
+/* text pages */
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pt{padding:30px;display:flex;flex-direction:column;gap:12px;border-radius:24px}
+.pt i{font:800 40px/1 var(--display);color:var(--red)}
+.pt p{font-size:15.5px;color:var(--dim)}
+.quote{font:800 clamp(44px,7.6vw,116px)/1 var(--display);color:var(--red);letter-spacing:-.02em}
+.quote em{color:var(--ink)}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:22px 44px 22px 0;font:700 25px var(--display);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:16px;font:400 30px var(--body);color:var(--red);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 24px;max-width:64ch;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.hl{font-size:14px;font-weight:600;text-decoration:none;padding:10px 17px;border:1px solid var(--line);border-radius:999px;background:var(--card);transition:all .2s}
+.hl:hover{background:var(--red);border-color:var(--red);color:var(--card)}
+
+/* cta + footer */
+.cta{margin:0 12px 12px;border-radius:40px;padding:88px 0}
+.cta-in{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
+.phone{font:700 clamp(30px,3.6vw,46px) var(--display);color:var(--gold-l)}
+footer{padding:36px 0 110px;font-size:13.5px;color:rgba(26,18,16,.6)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between}
+footer p{max-width:64ch}
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;gap:8px;padding:8px;border-radius:999px;background:rgba(26,18,16,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.dock .btn{flex:1;min-height:46px;padding:0 12px;font-size:14px}
+.dock .btn-light{background:var(--card)}
+
+.fade{animation:enter .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes enter{from{opacity:.3;transform:translateY(18px)}to{opacity:1;transform:none}}
+[data-rv]{opacity:.2;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+[data-rv].in{opacity:1;transform:none}
+
+@media (max-width:920px){
+  .sec{padding:64px 0}
+  .hero-in,.feature-in,.two,.pd,.cta-in{grid-template-columns:1fr}
+  .hero{padding-top:120px}
+  .hero-copy{padding-bottom:36px}
+  .arch{max-width:340px;justify-self:center;width:100%}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(3){padding-left:0;border-left:0}
+  .strip div:nth-child(n+3){border-top:1px solid rgba(255,250,241,.25)}
+  .bento{grid-template-columns:1fr 1fr;grid-auto-rows:200px}
+  .b.w4{grid-column:span 2}
+  .points,.steps{grid-template-columns:1fr}
+  .feature,.cta{padding:56px 0;border-radius:28px}
+  .nav-links{display:none;position:absolute;top:58px;left:0;right:0;flex-direction:column;background:var(--card);border-radius:20px;padding:10px;border:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 16px;font-size:16px}
+  .nav-in{position:relative;width:100%;justify-content:space-between}
+  .burger{display:block}
+  .dock{display:flex}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .bento{grid-template-columns:1fr;grid-auto-rows:auto}
+  .b{min-height:190px}.b.w2,.b.w4{grid-column:auto}.b.h2{grid-row:auto}
+  .opts,.checks{grid-template-columns:1fr}
+  .qbox{padding:22px}
+  .teaser{padding:28px;min-height:260px}
+  .co{position:static;text-align:left!important;padding:0!important;max-width:none}
+  .co::before{display:none}
+  .callouts{flex-direction:column;gap:14px;align-items:flex-start;min-height:0}
+  .callouts svg{align-self:center;width:120px}
+  .nav .btn{display:none}
+  .ticker div{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-rv]{opacity:1;transform:none}}
+
+/* ---- плотность: узор, номера, счётчики, новые блоки ---- */
+.brand{font-weight:800;letter-spacing:-.03em}
+.brand i{font-style:normal}
+.eyebrow{display:flex;align-items:center;gap:12px}
+.eyebrow b{font:800 12px var(--display);color:var(--gold);letter-spacing:.06em}
+.eyebrow::after{content:"";width:44px;height:1px;background:currentColor;opacity:.5}
+.hero{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%23ecd49b' stroke-opacity='.13'%3E%3Cpath d='M0 36h18v-18h36v36H18V36M36 0v18M36 54v18M54 36h18'/%3E%3C/g%3E%3C/svg%3E")}
+.hero h1 em{display:block;color:var(--gold-l)}
+.ghost{position:absolute;left:-1vw;right:0;bottom:64px;font:800 19vw/0.8 var(--display);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(236,212,155,.13);white-space:nowrap;pointer-events:none;user-select:none}
+.hero .wrap{position:relative}
+.arch-wrap{position:relative}
+.float{position:absolute;display:flex;flex-direction:column;gap:4px;background:var(--card);color:var(--ink);border-radius:18px;padding:14px 18px;text-decoration:none;box-shadow:0 22px 40px -22px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,.8,.2,1);animation:bob 6s ease-in-out infinite}
+.float:hover{transform:scale(1.06)}
+.float small{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.float b{font:700 15px var(--display)}
+.float span{font:800 17px var(--display);color:var(--red)}
+.float.f1{left:-56px;top:30%}.float.f2{right:-18px;bottom:16%;animation-delay:-3s}
+@keyframes bob{50%{translate:0 -10px}}
+.strip{position:relative}
+.strip b{font:800 28px/1.1 var(--display)}
+.ticker div{font:700 26px var(--display);letter-spacing:-.02em}
+.b .big{font:800 clamp(28px,3.2vw,46px)/1.02 var(--display);letter-spacing:-.035em}
+.b h3{font-size:21px}
+.b .pr,.price b{font:800 21px var(--display);letter-spacing:-.02em}
+.teaser .big{font:800 clamp(30px,3.8vw,54px)/1.02 var(--display);letter-spacing:-.035em}
+.quote{font:800 clamp(40px,7vw,104px)/0.98 var(--display);letter-spacing:-.045em}
+.quote em{font-weight:300}
+summary{font:700 19px var(--display);letter-spacing:-.02em}
+.res b{font:700 18px var(--display)}
+.pd-price b{font:800 clamp(34px,4.2vw,52px)/1 var(--display);letter-spacing:-.03em}
+.step::before,.pt i{font:800 34px/1 var(--display);font-style:normal}
+.phone{font:800 clamp(26px,3.2vw,40px) var(--display);letter-spacing:-.03em}
+.sum b{font:800 24px var(--display)}
+#bar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--gold);z-index:50}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:26px;text-decoration:none;transition:background .3s,color .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.cat svg{width:54px;height:54px;fill:none;stroke:var(--red);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.cat:hover{background:var(--red);color:var(--card);transform:translateY(-6px)}
+.cat:hover svg{stroke:var(--gold-l)}
+.cat small{font-size:13.5px;opacity:.72}
+.cat.all{background:var(--ink);color:var(--card);justify-content:flex-end;grid-column:span 2}
+.biz{border-radius:40px;margin:0 12px;padding:88px 0;position:relative;overflow:hidden}
+.biz-in{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}
+.biz .quote{color:var(--card)}.biz .quote em{color:var(--gold-l)}
+.biz-pts{display:flex;flex-direction:column}
+.biz-pt{display:grid;grid-template-columns:54px 1fr;gap:4px 12px;padding:22px 0;border-top:1px solid rgba(255,250,241,.28)}
+.biz-pt i{font:800 22px var(--display);font-style:normal;color:var(--gold-l)}
+.biz-pt p{grid-column:2;font-size:15px;color:rgba(255,250,241,.8)}
+.about2{display:grid;grid-template-columns:.8fr 1.2fr;gap:16px}
+.about2 .tile{border-radius:var(--r);aspect-ratio:auto;min-height:420px}
+.about-card{padding:44px;display:flex;flex-direction:column;gap:22px;justify-content:center}
+@media (max-width:920px){
+  .cats{grid-template-columns:1fr 1fr}
+  .biz-in,.about2{grid-template-columns:1fr}
+  .biz{padding:56px 0;border-radius:28px}
+  .float{display:none}
+  .ghost{bottom:150px}
+  .about-card{padding:28px}
+}
+
+/* ---- фото ---- */
+.tile.ph{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.tile.ph img{position:absolute;left:8%;top:5%;width:84%;height:78%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover .tile.ph img{transform:scale(1.07)}
+.tile.ph span{color:var(--dim)}
+.tile.ph .badge{color:var(--ink)}
+.tile.big.ph{border:1px solid var(--line)}
+.tile.big.ph img{left:7%;top:7%;width:86%;height:86%}
+.b .pic{position:absolute;right:8px;top:8px;width:50%;height:60%;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.b.w2 .pic{width:44%;height:88%;top:6%}
+.b:hover .pic{transform:scale(1.08) rotate(-3deg)}
+.b-card:not(.w2) h3{font-size:17px}
+.b-card:not(.w2) .pic{width:46%;height:40%;top:10px;right:10px}
+.b-card.w2 h3{max-width:50%}
+.arch{padding:0;border-bottom:1px solid rgba(232,204,143,.55)}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.photo{position:relative;border-radius:var(--r);overflow:hidden;min-height:440px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+
+
+/* ---- телефон в первую очередь: вертикаль 9:16 ---- */
+.dock{transform:translateY(130%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.dock.show{transform:none}
+@media (max-width:700px){
+  .sec{padding:52px 0}
+  .wrap{padding:0 18px}
+  h2{font-size:29px}
+  .head{margin-bottom:24px;gap:12px}
+  .nav{top:8px;margin:8px 8px 0}
+  .hero{margin:-58px 0 0;padding:0;border-radius:0 0 30px 30px;background-image:none;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+  .hero .wrap{padding:0;display:flex;flex-direction:column;flex:1}
+  .hero-in{display:flex;flex-direction:column-reverse;align-items:stretch;gap:0;flex:1}
+  .arch-wrap{flex:1;min-height:50vh;min-height:50svh;position:relative}
+  .arch{position:absolute;inset:0;aspect-ratio:auto;max-width:none;width:100%;height:100%;justify-self:stretch;border-radius:0;border:0}
+  .arch img{object-position:50% 16%}
+  .arch::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:46%;background:linear-gradient(rgba(184,28,34,0),var(--red))}
+  .hero-copy{position:relative;z-index:2;margin-top:-84px;padding:0 20px 22px;gap:16px}
+  .hero h1{font-size:clamp(34px,10.4vw,46px)}
+  .hero .lead{font-size:16px;line-height:1.45}
+  .hero .row{flex-wrap:nowrap}
+  .hero .row .btn{flex:1;padding:0 12px;min-height:52px;font-size:14px}
+  .ghost{display:none}
+  .strip{margin:0 20px;grid-template-columns:1fr 1fr}
+  .strip div{padding:14px 0}
+  .strip div+div{padding-left:14px}
+  .strip div:nth-child(3){padding-left:0}
+  .strip b{font-size:22px}
+  .strip span{font-size:12.5px}
+  .ticker{padding:16px 0}.ticker div{font-size:19px;gap:24px}
+  .bento{grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:10px}
+  .b{min-height:178px;padding:16px;border-radius:22px}
+  .b.w2,.b.w4{grid-column:span 2}.b.h2{grid-row:auto;min-height:230px}
+  .b .big{font-size:30px}
+  .b .meta{font-size:10px}
+  .b-card:not(.w2) h3{font-size:15px}
+  .b-card:not(.w2) .pic{width:38%;height:32%;top:8px;right:8px}
+  .b-card:not(.w2){min-height:196px}
+  .b .pr{font-size:17px}
+  .b-card.w2 h3{max-width:52%}
+  .cats{gap:10px}.cat{padding:16px;gap:16px;border-radius:20px}.cat svg{width:40px;height:40px}.cat h3{font-size:16px}.cat small{font-size:12px}
+  .feature,.biz,.cta{margin:0 8px;border-radius:28px;padding:44px 0}
+  .callouts svg{width:96px}
+  .quote{font-size:44px}
+  .photo{min-height:360px}
+  .about-card{padding:22px}
+  .two{gap:10px}
+  summary{font-size:17px;padding:18px 36px 18px 0}
+  /* каталог */
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px;padding:0 18px 4px;scrollbar-width:none;flex:1 1 100%}
+  .filters::-webkit-scrollbar{display:none}
+  .f{white-space:nowrap;flex:0 0 auto}
+  .tools{gap:8px}
+  .tools select{flex:1;min-width:0}
+  .tools #search{flex:1 1 100%;order:3}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .card{border-radius:18px}
+  .card-b{padding:12px 12px 14px;gap:6px}
+  .card-b h3{font-size:14.5px;line-height:1.25}
+  .card-b p{display:none}
+  .price{padding-top:8px;flex-direction:column;align-items:flex-start;gap:0}
+  .price b{font-size:16px}
+  .price small{font-size:11px}
+  .tile{aspect-ratio:1/1;padding:8px 10px}
+  .tile span{font-size:9px;letter-spacing:.08em}
+  .tile .badge{position:absolute;right:8px;top:8px;padding:3px 7px;font-size:8.5px}
+  .tile.ph span:not(.badge){display:none}
+  .tile.ph img{left:8%;top:8%;width:84%;height:84%}
+  /* товар */
+  .pd{gap:22px}
+  .pd h1{font-size:32px}
+  .pd .row .btn{flex:1 1 100%}
+  .block{margin-top:44px}
+  .qbox{min-height:0}
+  .qbox h3{font-size:22px}
+  .cta-in .row .btn{flex:1 1 100%}
+  .phone{font-size:28px}
+  footer{padding-bottom:120px}
+}
+</style>
+</head>
+<body>
+
+<div id="bar"></div>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#home">Лейла<i>.</i></a>
+    <nav class="nav-links" id="links" aria-label="Основная навигация">
+      <a href="#catalog" data-r="catalog">Каталог</a>
+      <a href="#podbor" data-r="podbor">Подбор</a>
+      <a href="#business" data-r="business">Бизнес</a>
+      <a href="#about" data-r="about">Обо мне</a>
+      <a href="#faq" data-r="faq">Вопросы</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="links">Меню</button>
+    <a class="btn btn-seal" data-wa="Здравствуйте, Лейла! Пишу с сайта." href="https://wa.me/77010132415" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<section class="cta on-red">
+  <div class="wrap cta-in">
+    <div class="stack">
+      <span class="eyebrow">Связаться</span>
+      <h2>Напишите мне. <em>Отвечу лично.</em></h2>
+      <p class="lead">Подскажу по продуктам, ценам и партнёрству. Без ботов и рассылок.</p>
+    </div>
+    <div class="stack" style="align-items:flex-start;gap:16px">
+      <span class="phone tnum">+7 701 013 24 15</span>
+      <div class="row">
+        <a class="btn btn-seal" data-wa="Здравствуйте, Лейла! Пишу с сайта." href="https://wa.me/77010132415" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <a class="btn btn-line" href="https://www.instagram.com/serikbayeva.leila/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Лейла Серикбаева, независимый партнёр Whieda, Астана. Не является официальным сайтом компании. Продукция не является лекарственным средством и не предназначена для диагностики, лечения или профилактики заболеваний. Цены указаны по каталогу Whieda для Казахстана на 22.11.2026 и могут измениться.</p>
+    <p><a href="#catalog">Каталог</a> · <a href="#podbor">Подбор</a> · <a href="#business">Бизнес</a> · <a href="#about">Обо мне</a> · <a href="#faq">Вопросы</a></p>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn btn-light" href="#podbor">Подобрать</a>
+  <a class="btn btn-seal" data-wa="Здравствуйте, Лейла! Пишу с сайта." href="https://wa.me/77010132415" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script src="products.js"></script>
+<script>
+
+
+const WA = 'https://wa.me/77010132415';
+const wa = t => WA + '?text=' + encodeURIComponent(t);
+const IG = 'https://www.instagram.com/stories/highlights/';
+const tg = n => n.toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₸';
+const P = window.PRODUCTS, CATS = window.CATS;
+const bySlug = s => P.find(p => p.slug === s);
+const view = document.getElementById('view');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const ICON = {
+  day:'<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="15"/><path d="M40 8v9M40 63v9M8 40h9M63 40h9M17.4 17.4l6.4 6.4M56.2 56.2l6.4 6.4M17.4 62.6l6.4-6.4M56.2 23.8l6.4-6.4"/></svg>',
+  dev:'<svg viewBox="0 0 80 80" aria-hidden="true"><rect x="16" y="24" width="48" height="32" rx="9"/><circle cx="40" cy="40" r="8"/><path d="M24 14c5-4 11-4 16 0s11 4 16 0M24 66c5 4 11 4 16 0s11-4 16 0"/></svg>',
+  energy:'<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 70V34"/><path d="M40 46C24 46 16 36 16 20c16 0 24 10 24 26z"/><path d="M40 36c0-14 8-22 24-22 0 16-8 22-24 22z"/></svg>',
+  detox:'<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 10c12 16 20 26 20 38a20 20 0 0 1-40 0c0-12 8-22 20-38z"/><path d="M30 50a10 10 0 0 0 10 10"/></svg>',
+  beauty:'<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="7"/><path d="M40 33c-8-8-8-18 0-24 8 6 8 16 0 24zM47 40c8-8 18-8 24 0-6 8-16 8-24 0zM40 47c8 8 8 18 0 24-8-6-8-16 0-24zM33 40c-8 8-18 8-24 0 6-8 16-8 24 0z"/></svg>',
+  women:'<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="26"/><path d="M40 14a26 26 0 0 0 0 52 15 15 0 0 1 0-30 11 11 0 0 0 0-22z"/></svg>',
+  sets:'<svg viewBox="0 0 80 80" aria-hidden="true"><rect x="14" y="40" width="52" height="26" rx="4"/><rect x="24" y="16" width="32" height="24" rx="4"/><path d="M40 16v50M14 52h52"/></svg>'
+};
+const card = p => `
+  <a class="card" href="#p-${p.slug}" data-rv>
+    <div class="tile ph"><img src="img/${p.slug}.jpg" alt="" loading="lazy"><span>${CATS[p.cat]}</span>${p.tags.includes('hit') ? '<span class="badge">Выбор Лейлы</span>' : ''}</div>
+    <div class="card-b">
+      <h3>${p.name}</h3>
+      <p>${p.short}</p>
+      <div class="price"><b class="tnum">${tg(p.price)}</b><small>${p.pv} PV</small></div>
+    </div>
+  </a>`;
+
+/* ---------- страницы ---------- */
+function home(){
+  const b = s => bySlug(s);
+  const tick = P.map(p => p.name.split(',')[0]).join(' <b>✦</b> ');
+  const eb = (n, t) => `<span class="eyebrow" style="margin:0"><b>${n}</b>${t}</span>`;
+  const prod = (p, cls) => `<a class="b ${cls}" href="#p-${p.slug}" data-rv><img class="pic" src="img/${p.slug}.jpg" alt=""><span class="meta">${CATS[p.cat]}</span><span class="stack" style="gap:8px"><h3>${p.name}</h3><span class="pr tnum">${tg(p.price)}</span></span></a>`;
+  const cats = Object.entries(CATS).map(([k, v]) => { const it = P.filter(p => p.cat === k); return `<a class="cat" href="#catalog" data-cat="${k}" data-rv>${ICON[k]}<span class="stack" style="gap:6px"><h3>${v}</h3><small>${it.length} ${it.length === 1 ? 'продукт' : it.length < 5 ? 'продукта' : 'продуктов'} · от ${tg(Math.min(...it.map(p => p.price)))}</small></span></a>`; }).join('');
+  return `
+  <section class="hero on-red">
+    <div class="ghost" aria-hidden="true">WHIEDA</div>
+    <div class="wrap">
+      <div class="hero-in">
+        <div class="hero-copy">
+          <span class="eyebrow" style="margin:0">Whieda · Казахстан</span>
+          <h1>Здоровье, в которое <em>стоит вложиться</em></h1>
+          <p class="lead">Я Лейла, топ-лидер Whieda. Продукты на основе китайской медицины с ценами в тенге: подберу под ваш образ жизни и отвечу лично.</p>
+          <div class="row">
+            <a class="btn btn-seal" href="#podbor">Подобрать продукт</a>
+            <a class="btn btn-line" href="#catalog">Весь каталог</a>
+          </div>
+        </div>
+        <div class="arch-wrap">
+          <div class="arch"><img src="img/leila.jpg" alt="Лейла Серикбаева"></div>
+          <a class="float f1" href="#p-stelki"><small>Хит</small><b>Стельки с анионами</b><span class="tnum">${tg(b('stelki').price)}</span></a>
+          <a class="float f2" href="#p-ochki"><small>Для экрана</small><b>Компьютерные очки</b><span class="tnum">${tg(b('ochki').price)}</span></a>
+        </div>
+      </div>
+      <div class="strip">
+        <div><b class="tnum" data-count="${P.length}">${P.length}</b><span>продуктов в каталоге</span></div>
+        <div><b class="tnum" data-count="6">6</b><span>направлений: от стелек до приборов</span></div>
+        <div><b>Астана</b><span>офис, можно посмотреть вживую</span></div>
+        <div><b>Лично</b><span>отвечаю сама в WhatsApp</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div>${tick} <b>✦</b> ${tick} <b>✦</b> </div></div>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head" data-rv>
+        <div class="stack" style="gap:14px">${eb('01', 'Выбор Лейлы')}<h2>О чём спрашивают <em>чаще всего</em></h2></div>
+        <a class="link" href="#catalog">Все ${P.length} продуктов</a>
+      </div>
+      <div class="bento">
+        <a class="b on-red w2 h2" href="#podbor" data-rv><span class="meta">Подбор · 5 вопросов</span><span class="stack" style="gap:16px"><span class="big">Не знаете, с чего <em>начать?</em></span><span style="opacity:.86;max-width:34ch">Покажу набор под вашу задачу и бюджет, с ценами в тенге. Около минуты.</span><span class="arrow">Пройти подбор →</span></span></a>
+        ${prod(b('stelki'), 'b-card')}
+        ${prod(b('ochki'), 'b-card')}
+        ${prod(b('poyas'), 'b-card w2')}
+        ${prod(b('prokladki-box'), 'b-card')}
+        ${prod(b('sprey'), 'b-card')}
+        ${prod(b('sauna'), 'b-card w2')}
+        <a class="b on-ink w4" href="#catalog" data-rv><span class="meta">Каталог</span><span class="stack" style="gap:10px"><span class="big">Все ${P.length} <em>продуктов</em></span><span class="arrow">Открыть каталог →</span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="head" data-rv><div class="stack" style="gap:14px">${eb('02', 'Каталог')}<h2>Шесть направлений, <em>одна линейка</em></h2></div></div>
+      <div class="cats">${cats}<a class="cat all" href="#catalog" data-cat="all" data-rv><span class="stack" style="gap:6px"><h3>Весь каталог</h3><small>${P.length} продуктов с ценами в тенге →</small></span></a></div>
+    </div>
+  </section>
+
+  <section class="feature on-ink">
+    <div class="wrap feature-in">
+      <div class="stack" data-rv>
+        ${eb('03', 'Как это устроено')}
+        <h2>Стельки, с которых <em>начинают</em></h2>
+        <p class="lead">Самый частый первый заказ. Вкладываются в обычную обувь, работают при каждом шаге. Размер подберём в офисе.</p>
+        <div class="row">
+          <a class="btn btn-light" href="#p-stelki">Подробнее о стельках</a>
+          <span class="tnum" style="font:800 26px var(--display);color:var(--gold-l)">${tg(b('stelki').price)}</span>
+        </div>
+        <p class="note">Описание по материалам производителя. Стельки не являются медицинским изделием.</p>
+      </div>
+      <div class="callouts" data-rv>
+        <div class="co l" style="top:12%"><b>Свод</b>Анатомическая форма повторяет стопу</div>
+        <div class="co r" style="top:36%"><b>Точки</b>20 тысяч массажных точек</div>
+        <div class="co l" style="top:62%"><b>Материал</b>Запатентованный сплав</div>
+        <div class="co r" style="top:80%"><b>Размеры</b>От 35 до 46</div>
+        <svg viewBox="0 0 120 280" aria-hidden="true"><path d="M62 6c26 0 42 24 40 56-2 26-12 40-10 66 2 22 12 40 8 70-4 34-22 76-44 76s-36-34-38-70c-2-30 10-46 6-76C20 96 12 78 16 52 20 26 38 6 62 6z"/><g fill="none" stroke-dasharray="2 6"><path d="M40 50h46M34 78h50M36 106h44M38 140h46M40 174h48M40 208h44M44 240h30"/></g></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head" data-rv><div class="stack" style="gap:14px">${eb('04', 'Как заказать')}<h2>Три шага <em>до заказа</em></h2></div></div>
+      <div class="steps">
+        <div class="step" data-rv><h3>Выберите или пройдите подбор</h3><p>В каталоге 40 продуктов. Если не знаете, что нужно, подбор подскажет за минуту.</p></div>
+        <div class="step" data-rv><h3>Напишите мне в WhatsApp</h3><p>Кнопка сама подставит название и цену. Уточним размер, наличие и оплату.</p></div>
+        <div class="step" data-rv><h3>Заберите заказ</h3><p>В офисе в Астане или доставкой по Казахстану.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="biz on-red">
+    <div class="wrap biz-in">
+      <div class="stack" style="gap:26px" data-rv>
+        ${eb('05', 'Бизнес с Whieda')}
+        <p class="quote">«Сетевой - <em>это моё</em>»</p>
+        <p class="lead">Строю команду онлайн и офлайн. Лёгких денег не обещаю: доход зависит от вашей работы. Обещаю, что не оставлю вас одних после регистрации.</p>
+        <div class="row"><a class="btn btn-seal" href="#business">Как это работает</a></div>
+      </div>
+      <div class="biz-pts" data-rv>
+        <div class="biz-pt"><i>01</i><h3>Сначала продукт</h3><p>Начните с того, чем будете пользоваться сами.</p></div>
+        <div class="biz-pt"><i>02</i><h3>Личное сопровождение</h3><p>Показываю, как рассказывать о продукте и вести Instagram.</p></div>
+        <div class="biz-pt"><i>03</i><h3>Свой темп</h3><p>Можно совмещать с работой и семьёй.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap about2">
+      <div class="photo" data-rv><img src="img/stage.jpg" alt="Лейла на сцене Whieda"></div>
+      <div class="about-card glassy" data-rv>
+        ${eb('06', 'Обо мне')}
+        <h2>Лейла <em>Серикбаева</em></h2>
+        <p class="lead">Живу и работаю в Астане. Пользуюсь продуктами Whieda сама и показываю их в Instagram как есть: распаковки, жизнь офиса, поездки с командой.</p>
+        <div class="chips">
+          <a class="hl" href="${IG}17997726149282500/" target="_blank" rel="noopener">Мой офис</a>
+          <a class="hl" href="${IG}18066026275757224/" target="_blank" rel="noopener">Путешествия</a>
+          <a class="hl" href="${IG}17852501787079299/" target="_blank" rel="noopener">Стельки</a>
+          <a class="hl" href="${IG}18094188395689986/" target="_blank" rel="noopener">Очки</a>
+          <a class="hl" href="https://www.instagram.com/serikbayeva.leila/" target="_blank" rel="noopener">@serikbayeva.leila</a>
+        </div>
+        <div class="row"><a class="btn btn-line" href="#about">Познакомиться ближе</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap" style="max-width:900px">
+      <div class="head" data-rv><div class="stack" style="gap:14px">${eb('07', 'Вопросы')}<h2>Коротко <em>о главном</em></h2></div><a class="link" href="#faq">Все вопросы</a></div>
+      <details open><summary>Это официальный сайт Whieda?</summary><p>Нет. Это личная страница Лейлы, независимого партнёра Whieda. Официальный сайт компании - whieda.org.</p></details>
+      <details><summary>Цены на сайте точные?</summary><p>Это цены каталога Whieda для Казахстана на 22.11.2026. Итоговую сумму подтвержу в переписке.</p></details>
+      <details><summary>Это лекарства?</summary><p>Нет. Продукция не является лекарственным средством и не заменяет лечение.</p></details>
+      <details><summary>Можно посмотреть вживую?</summary><p>Да, приходите в офис в Астане. Договоримся о времени в WhatsApp.</p></details>
+    </div>
+  </section>`;
+}
+
+let cat = 'all', q = '', sort = 'pop', goal = '';
+function catalog(){
+  return `
+  <section class="sec" style="padding-top:56px">
+    <div class="wrap">
+      <span class="eyebrow">Каталог</span>
+      <div class="head"><h2>Вся линейка Whieda <em>в тенге</em></h2><p class="lead" style="max-width:40ch">${P.length} продуктов. Наличие уточняйте в WhatsApp.</p></div>
+      <div class="tools">
+        <div class="filters" id="filters">
+          <button class="f" type="button" data-c="all">Все</button>
+          <button class="f" type="button" data-c="hit">Выбор Лейлы</button>
+          ${Object.entries(CATS).map(([k, v]) => `<button class="f" type="button" data-c="${k}">${v}</button>`).join('')}
+        </div>
+        <select class="field" id="goal" aria-label="По задаче">
+          <option value="">Любая задача</option>
+          ${Object.entries(GOAL).map(([k, v]) => `<option value="${k}">${v[0].toUpperCase() + v.slice(1)}</option>`).join('')}
+        </select>
+        <input class="field" id="search" type="search" placeholder="Поиск" aria-label="Поиск по каталогу" value="${esc(q)}">
+        <select class="field" id="sort" aria-label="Сортировка">
+          <option value="pop">По популярности</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option>
+        </select>
+      </div>
+      <div class="grid" id="list"></div>
+    </div>
+  </section>`;
+}
+function drawList(){
+  let items = P.filter(p => cat === 'all' ? true : cat === 'hit' ? p.tags.includes('hit') : p.cat === cat);
+  if (goal) items = items.filter(p => p.tags.includes(goal));
+  const s = q.trim().toLowerCase();
+  if (s) items = items.filter(p => (p.name + ' ' + p.short).toLowerCase().includes(s));
+  if (sort === 'asc') items = [...items].sort((a, b) => a.price - b.price);
+  if (sort === 'desc') items = [...items].sort((a, b) => b.price - a.price);
+  document.getElementById('list').innerHTML = items.length ? items.map(card).join('')
+    : `<div class="empty" style="grid-column:1/-1">Ничего не нашлось. <a class="link" data-wa-now="Здравствуйте, Лейла! Ищу: ${esc(q)}" href="${wa('Здравствуйте, Лейла! Ищу: ' + q)}" target="_blank" rel="noopener">Спросить у Лейлы</a></div>`;
+  document.querySelectorAll('#filters .f').forEach(b => b.classList.toggle('on', b.dataset.c === cat));
+  fx();
+}
+function bindCatalog(){
+  document.getElementById('filters').onclick = e => { const b = e.target.closest('.f'); if (b) { cat = b.dataset.c; drawList(); } };
+  document.getElementById('search').oninput = e => { q = e.target.value; drawList(); };
+  const g = document.getElementById('goal'); g.value = goal; g.onchange = () => { goal = g.value; drawList(); };
+  const s = document.getElementById('sort'); s.value = sort; s.onchange = () => { sort = s.value; drawList(); };
+  drawList();
+}
+
+function product(p){
+  const rel = P.filter(x => x.slug !== p.slug && x.cat === p.cat).slice(0, 3);
+  return `
+  <section class="sec" style="padding-top:56px">
+    <div class="wrap">
+      <div class="crumbs"><a href="#catalog">Каталог</a> / ${CATS[p.cat]}</div>
+      <div class="pd">
+        <div class="tile big ph"><img src="img/${p.slug}.jpg" alt="${p.name}"></div>
+        <div class="stack" style="gap:22px">
+          <div class="row"><span class="pill">${CATS[p.cat]}</span>${p.tags.includes('hit') ? '<span class="pill hot">Выбор Лейлы</span>' : ''}</div>
+          <h1 >${p.name}</h1>
+          <p class="lead">${p.short}</p>
+          <div class="pd-price"><b class="tnum">${tg(p.price)}</b><span class="pill">${p.pv} PV</span></div>
+          <div class="row">
+            <a class="btn btn-seal" href="${wa('Здравствуйте, Лейла! Хочу заказать: ' + p.name + ' (' + tg(p.price) + ').')}" target="_blank" rel="noopener">Заказать в WhatsApp</a>
+            <a class="btn btn-line" href="${wa('Здравствуйте, Лейла! Есть вопрос про: ' + p.name + '.')}" target="_blank" rel="noopener">Задать вопрос</a>
+          </div>
+          ${p.ig ? `<a class="link" style="align-self:flex-start" href="${IG + p.ig}/" target="_blank" rel="noopener">Смотреть обзор в Instagram</a>` : ''}
+          <p class="note">Цена по каталогу Whieda для Казахстана. Наличие уточняйте.</p>
+        </div>
+      </div>
+
+      <div class="block"><h2>Главное о продукте</h2><ul class="checks">${p.facts.map(f => `<li>${f}</li>`).join('')}</ul></div>
+      <div class="block"><h2>Кому подойдёт</h2><p class="lead">${p.who}</p></div>
+      <div class="block"><h2>Как заказать</h2>
+        <div class="steps">
+          <div class="step"><h3>Напишите мне</h3><p>В WhatsApp, кнопка выше уже подставит название продукта.</p></div>
+          <div class="step"><h3>Уточним детали</h3><p>Размер, количество, наличие и способ оплаты.</p></div>
+          <div class="step"><h3>Заберите заказ</h3><p>В офисе в Астане или доставкой по Казахстану.</p></div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:28px">Описание основано на материалах производителя. Продукция не является лекарственным средством и не заменяет диагностику и лечение. При заболеваниях посоветуйтесь с врачом.</p>
+      ${rel.length ? `<div class="block"><h2>Из той же категории</h2><div class="grid">${rel.map(card).join('')}</div></div>` : ''}
+    </div>
+  </section>`;
+}
+
+/* ---------- подбор ---------- */
+const Q = [
+  {q:'Что для вас сейчас важнее?', o:[['Энергия и иммунитет','energy'],['Красота и уход за кожей','beauty'],['Женское здоровье','women'],['Очищение и лёгкость','detox'],['Сон и восстановление','sleep'],['Ноги, спина, суставы','joints'],['Глаза и работа за экраном','eyes']]},
+  {q:'Какой формат вам ближе?', o:[['Пить: эликсиры, капсулы, чай','drink'],['Наружно: косметика, гели','external'],['Носить: стельки, очки, текстиль','wear'],['Прибор для дома','device'],['Не важно','any']]},
+  {q:'Комфортный бюджет на старт?', o:[['До 30 000 ₸',30000],['До 100 000 ₸',100000],['До 400 000 ₸',400000],['Не ограничен',Infinity]]},
+  {q:'Для кого подбираем?', o:[['Для себя','себе'],['Для родителей','родителям'],['В подарок','в подарок']]},
+  {q:'Как удобнее получить консультацию?', o:[['Сообщением в WhatsApp','Удобно сообщением.'],['Звонком','Удобно созвониться.'],['Вживую в офисе в Астане','Хочу прийти в офис.']]}
+];
+const GOAL = {energy:'энергия и иммунитет', beauty:'красота и уход', women:'женское здоровье', detox:'очищение и лёгкость', sleep:'сон и восстановление', joints:'ноги, спина, суставы', eyes:'глаза и экран'};
+const FMT = {drink:'пить', external:'наружно', wear:'носить', device:'прибор для дома'};
+let step = -1, ans = [];
+function podbor(){ step = -1; ans = []; return `
+  <section class="sec" style="padding-top:56px">
+    <div class="wrap quiz stack" style="gap:28px">
+      <div class="stack" style="gap:12px;text-align:center;align-items:center"><span class="eyebrow" style="margin:0">Подбор продукта</span><h2>Соберём набор под вашу задачу</h2></div>
+      <div class="qbox glassy" id="qbox" aria-live="polite"></div>
+    </div>
+  </section>`; }
+function pick(){
+  const [goal, fmt, budget] = ans;
+  const score = p => (p.tags.includes(goal) ? 3 : 0) + (fmt !== 'any' && p.tags.includes(fmt) ? 2 : 0) + (p.tags.includes('hit') ? 1 : 0);
+  let pool = P.filter(p => p.tags.includes(goal)).sort((a, b) => score(b) - score(a) || a.price - b.price);
+  const out = []; let left = budget;
+  for (const p of pool) { if (out.length < 3 && p.price <= left) { out.push(p); left -= p.price; } }
+  if (!out.length && pool.length) out.push([...pool].sort((a, b) => a.price - b.price)[0]);
+  return out;
+}
+function drawQuiz(){
+  const box = document.getElementById('qbox'); if (!box) return;
+  const bar = '<div class="prog">' + Q.map((_, i) => `<i class="${i <= Math.min(step, Q.length - 1) ? 'on' : ''}"></i>`).join('') + '</div>';
+  if (step < 0){
+    box.innerHTML = `<span class="qn">5 вопросов · около минуты</span><h3>Ответьте на несколько вопросов, и я покажу, с чего начать именно вам</h3>
+      <p style="color:var(--dim)">Результат увидите сразу, с ценами в тенге. Ответы никуда не отправляются, пока вы сами не напишете мне.</p>
+      <div><button class="btn btn-seal" id="qs" type="button">Начать подбор</button></div>`;
+    document.getElementById('qs').onclick = () => { step = 0; drawQuiz(); };
+    return;
+  }
+  if (step >= Q.length){
+    const r = pick(), total = r.reduce((s, p) => s + p.price, 0);
+    const over = r.length === 1 && r[0].price > ans[2];
+    const msg = 'Здравствуйте, Лейла! Прошла подбор на сайте. Подборка: ' + r.map(p => p.name).join(', ') + '. Сумма: ' + tg(total) + '. Подбираю ' + ans[3] + '. ' + ans[4];
+    box.innerHTML = bar + `<span class="qn">Ваша подборка</span><h3>${r.length > 1 ? 'Вам подойдёт такой набор' : 'Вам подойдёт'}</h3>
+      ${over ? '<p style="color:var(--dim)">В выбранный бюджет ничего не попало, показываю самый доступный вариант.</p>' : ''}
+      <p style="color:var(--dim)">Почему это: вы выбрали «${GOAL[ans[0]]}»${ans[1] !== 'any' ? ' и формат «' + FMT[ans[1]] + '»' : ''}, а сумма укладывается в ваш бюджет.</p>
+      <div class="res">${r.map((p, i) => `<a href="#p-${p.slug}"><span class="qn" style="grid-column:1/-1">${i ? 'Дополняет' : 'Основа'}</span><b>${p.name}</b><small>${p.short}</small><span class="p tnum">${tg(p.price)}</span></a>`).join('')}</div>
+      <div class="sum"><span>Сумма подборки</span><b class="tnum">${tg(total)}</b></div>
+      <div class="row"><a class="btn btn-seal" href="${wa(msg)}" target="_blank" rel="noopener">Отправить Лейле в WhatsApp</a><a class="btn btn-line" href="#catalog">Смотреть каталог</a></div>
+      <button class="back" id="qa" type="button">Пройти заново</button>`;
+    document.getElementById('qa').onclick = () => { step = -1; ans = []; drawQuiz(); };
+    return;
+  }
+  const c = Q[step];
+  box.innerHTML = bar + `<span class="qn">Шаг ${step + 1} из ${Q.length}</span><h3>${c.q}</h3>
+    <div class="opts">${c.o.map((o, i) => `<button class="opt" type="button" data-i="${i}">${o[0]}</button>`).join('')}</div>
+    ${step > 0 ? '<button class="back" id="qb" type="button">Назад</button>' : ''}`;
+  box.querySelectorAll('.opt').forEach(b => b.onclick = () => { ans[step] = c.o[+b.dataset.i][1]; step++; drawQuiz(); });
+  const bk = document.getElementById('qb'); if (bk) bk.onclick = () => { step--; drawQuiz(); };
+}
+
+function business(){ return `
+  <section class="sec" style="padding-top:56px">
+    <div class="wrap stack" style="gap:56px">
+      <div class="stack" style="gap:24px">
+        <span class="eyebrow" style="margin:0">Бизнес с Whieda</span>
+        <p class="quote">«Сетевой - <em>это моё</em>»</p>
+        <p class="lead">Я топ-лидер Whieda и строю команду онлайн и офлайн. Лёгких денег не обещаю: доход зависит от вашей работы. Обещаю, что не оставлю вас одних после регистрации.</p>
+        <div class="row"><a class="btn btn-seal" href="${wa('Здравствуйте, Лейла! Хочу узнать про партнёрство с Whieda.')}" target="_blank" rel="noopener">Узнать условия в WhatsApp</a></div>
+      </div>
+      <div class="points">
+        <div class="pt glassy" data-rv><i>1</i><h3>Сначала продукт</h3><p>Начните с того, чем будете пользоваться сами. Рекомендовать то, что знаешь по себе, проще и честнее.</p></div>
+        <div class="pt glassy" data-rv><i>2</i><h3>Личное сопровождение</h3><p>Показываю, как рассказывать о продукте и вести Instagram. Встречаемся в офисе или созваниваемся.</p></div>
+        <div class="pt glassy" data-rv><i>3</i><h3>Свой темп</h3><p>Можно совмещать с работой и семьёй. Маркетинг-план разберём на встрече, без давления.</p></div>
+      </div>
+      <div>
+        <h2 style="margin-bottom:22px">Кому это подходит</h2>
+        <div class="points">
+          <div class="pt glassy" data-rv><h3>Мамам в декрете</h3><p>Несколько часов в день из дома, без возврата в найм.</p></div>
+          <div class="pt glassy" data-rv><h3>Мастерам с клиентами</h3><p>Косметологам, массажистам, тренерам: продукт дополняет услугу.</p></div>
+          <div class="pt glassy" data-rv><h3>Тем, кто устал от найма</h3><p>Постепенный выход, а не прыжок в неизвестность.</p></div>
+        </div>
+      </div>
+      <div>
+        <h2 style="margin-bottom:22px">Кому не подойдёт</h2>
+        <p class="lead">Тем, кто ищет быстрые деньги без работы, и тем, кто не готов сам пользоваться продуктом. Здесь не бывает дохода «само собой»: сначала продукт и люди, потом результат.</p>
+      </div>
+      <div>
+        <h2 style="margin-bottom:22px">Как начать</h2>
+        <div class="steps">
+          <div class="step"><h3>Напишите мне</h3><p>Коротко о себе и о том, что вам интересно. Отвечу лично.</p></div>
+          <div class="step"><h3>Попробуйте продукт</h3><p>Выберем то, чем вы будете пользоваться сами. С этого начинают все.</p></div>
+          <div class="step"><h3>Разберём план</h3><p>На встрече покажу маркетинг-план и первые шаги. Решение за вами.</p></div>
+        </div>
+      </div>
+      <div>
+        <h2 style="margin-bottom:10px">Честно о главном</h2>
+        <details open><summary>Это пирамида?</summary><p>Нет. В основе - реальные товары с ценой в каталоге, а вознаграждение начисляется с товарооборота. Все правила программы лояльности опубликованы на официальном сайте whieda.org.</p></details>
+        <details><summary>Сколько я заработаю?</summary><p>Никто честный не назовёт вам цифру заранее. Доход зависит от того, сколько времени и сил вы вкладываете. На встрече покажу маркетинг-план и свои реальные шаги.</p></details>
+        <details><summary>Нужно ли что-то покупать, чтобы начать?</summary><p>Условия регистрации и стартовые наборы разберём лично: расскажу, какие есть варианты и что выбирают чаще.</p></details>
+        <details><summary>У меня нет опыта продаж</summary><p>У большинства его нет. Начинаем с продукта, которым вы пользуетесь, и с простых рекомендаций знакомым.</p></details>
+      </div>
+    </div>
+  </section>`; }
+
+function about(){ return `
+  <section class="sec" style="padding-top:56px">
+    <div class="wrap pd">
+      <div class="photo" style="aspect-ratio:4/5"><img src="img/leila.jpg" alt="Лейла Серикбаева"></div>
+      <div class="stack" style="gap:22px">
+        <span class="eyebrow" style="margin:0">Обо мне</span>
+        <h1 >Лейла Серикбаева</h1>
+        <p class="lead">Живу и работаю в Астане. Пользуюсь продуктами Whieda сама и показываю их в Instagram как есть: распаковки, отзывы, жизнь офиса и поездки с командой.</p>
+        <p class="lead">Трансформация для меня не лозунг, а привычка: маленький шаг для здоровья каждый день.</p>
+        <div>
+          <h3 style="margin-bottom:12px">Смотрите в Instagram</h3>
+          <div class="chips">
+            <a class="hl" href="${IG}17997726149282500/" target="_blank" rel="noopener">Мой офис</a>
+            <a class="hl" href="${IG}18066026275757224/" target="_blank" rel="noopener">Путешествия</a>
+            <a class="hl" href="${IG}17842918650161403/" target="_blank" rel="noopener">Розыгрыш</a>
+            <a class="hl" href="${IG}17852501787079299/" target="_blank" rel="noopener">Стельки</a>
+            <a class="hl" href="${IG}18094188395689986/" target="_blank" rel="noopener">Очки</a>
+            <a class="hl" href="${IG}18029275447965376/" target="_blank" rel="noopener">Магнитный пояс</a>
+            <a class="hl" href="https://www.instagram.com/serikbayeva.leila/" target="_blank" rel="noopener">@serikbayeva.leila</a>
+          </div>
+        </div>
+        <div class="row"><a class="btn btn-seal" href="${wa('Здравствуйте, Лейла! Хочу прийти в офис.')}" target="_blank" rel="noopener">Договориться о встрече</a><a class="btn btn-line" href="#business">Про партнёрство</a></div>
+      </div>
+    </div>
+  </section>`; }
+
+function faq(){ return `
+  <section class="sec" style="padding-top:56px">
+    <div class="wrap" style="max-width:860px">
+      <span class="eyebrow">Вопросы</span>
+      <h2 style="margin-bottom:28px">Коротко о главном</h2>
+      <details open><summary>Это официальный сайт Whieda?</summary><p>Нет. Это личная страница Лейлы, независимого партнёра Whieda. Официальный сайт компании - whieda.org. Продукция та же, а консультирую и сопровождаю я лично.</p></details>
+      <details><summary>Как заказать?</summary><p>Откройте продукт в каталоге и нажмите «Заказать в WhatsApp». Сообщение с названием и ценой подставится само, вам останется отправить.</p></details>
+      <details><summary>Цены на сайте точные?</summary><p>Это цены каталога Whieda для Казахстана на 22.11.2026. Компания может их менять, поэтому итоговую сумму подтвержу в переписке.</p></details>
+      <details><summary>Что такое PV?</summary><p>Баллы, которые начисляются за покупку в программе лояльности Whieda. Они важны тем, кто участвует в партнёрской программе.</p></details>
+      <details><summary>Это лекарства?</summary><p>Нет. Продукция Whieda не является лекарственным средством и не заменяет лечение. Если есть заболевания, сначала посоветуйтесь с врачом.</p></details>
+      <details><summary>Можно посмотреть вживую?</summary><p>Да, приходите в офис в Астане. Договоримся о времени в WhatsApp, покажу продукты и помогу с размером.</p></details>
+      <details><summary>Не знаю, что выбрать</summary><p>Пройдите <a class="link" href="#podbor">подбор</a>: пять вопросов, и я покажу набор под вашу задачу и бюджет.</p></details>
+    </div>
+  </section>`; }
+
+/* ---------- маршруты ---------- */
+function route(){
+  const h = (location.hash || '#home').slice(1);
+  let html, name = h, after = null;
+  if (h.startsWith('p-') && bySlug(h.slice(2))) { html = product(bySlug(h.slice(2))); name = 'catalog'; }
+  else if (h === 'catalog') { html = catalog(); after = bindCatalog; }
+  else if (h === 'podbor') { html = podbor(); after = drawQuiz; }
+  else if (h === 'business') html = business();
+  else if (h === 'about') html = about();
+  else if (h === 'faq') html = faq();
+  else { html = home(); name = 'home'; }
+  view.innerHTML = html;
+  view.firstElementChild.classList.add('fade');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.toggle('on', a.dataset.r === name));
+  document.getElementById('links').classList.remove('open');
+  document.getElementById('burger').setAttribute('aria-expanded', 'false');
+  document.title = (h.startsWith('p-') && bySlug(h.slice(2)) ? bySlug(h.slice(2)).name + ' · ' : '') + 'Лейла · Whieda Астана';
+  if (after) after();
+  fx();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+document.getElementById('burger').onclick = e => {
+  const open = document.getElementById('links').classList.toggle('open');
+  e.currentTarget.setAttribute('aria-expanded', String(open));
+};
+document.querySelectorAll('[data-wa]').forEach(a => a.href = wa(a.dataset.wa));
+
+
+
+/* ---------- появление блоков, счётчики, полоса прогресса ---------- */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1}) : null;
+function count(el){ const n = +el.dataset.count, t0 = performance.now(); const s = now => { const k = Math.min(1, (now - t0) / 900); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(s); }; requestAnimationFrame(s); }
+function fx(){
+  document.querySelectorAll('[data-rv]:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('[data-count]').forEach(count);
+}
+document.addEventListener('click', e => { const a = e.target.closest('[data-cat]'); if (a) { cat = a.dataset.cat; goal = ''; q = ''; } });
+const bar = document.getElementById('bar');
+addEventListener('scroll', () => { const m = document.documentElement.scrollHeight - innerHeight; bar.style.width = (m > 0 ? scrollY / m * 100 : 0) + '%'; }, {passive:true});
+
+
+/* ---- нижняя панель на телефоне: появляется после первого экрана, на товаре ведёт сразу в заказ ---- */
+const dock = document.querySelector('.dock'), dockWa = dock.querySelector('[data-wa]');
+function dockState(){ const hh = (location.hash || '#home').slice(1); dock.classList.toggle('show', !(hh === 'home' || hh === '') || scrollY > innerHeight * .7); }
+addEventListener('scroll', dockState, {passive:true});
+const fx0 = fx;
+fx = function(){ fx0(); const hh = (location.hash || '#home').slice(1), p = hh.startsWith('p-') && bySlug(hh.slice(2));
+  dockWa.textContent = p ? 'Заказать' : 'WhatsApp';
+  dockWa.href = wa(p ? 'Здравствуйте, Лейла! Хочу заказать: ' + p.name + ' (' + tg(p.price) + ').' : 'Здравствуйте, Лейла! Пишу с сайта.');
+  dockState(); };
+route();
+
+</script>
+</body>
+</html>
